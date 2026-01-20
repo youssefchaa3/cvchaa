@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="../styles/style.css">
+
+</head>
+
+
+<header>
+    <h1>jeux</h1>
+</header>
+<body>
+<nav>
+    <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="parcour.html">Parcours</a></li>
+        <li><a href="competence.html">Compétences</a></li>
+        <li><a href="expeience.html">Expérience</a></li>
+        <li><a href="contact.html">Contact</a></li>
+                <li><a href="jeux.html">Jouer</a></li>
+
+    </ul>
+</nav>
+<main>
+<section>
+     <form id="quiz">
+    <div class="q">
+        <p>1. Quelle est la voiture de Med moncef Dabech ?</p>
+        <input type="radio" name="q1" value="Clio"> Clio<br>
+        <input type="radio" name="q1" value="BMW"> BMW<br>
+        <input type="radio" name="q1" value="Peugeot"> Peugeot<br>
+    </div>
+
+    <div class="q">
+        <p>2. Quelle est la voiture de Sirine Charfi ?</p>
+        <input type="radio" name="q2" value="KIA"> KIA<br>
+        <input type="radio" name="q2" value="Mercedes"> Mercedes<br>
+        <input type="radio" name="q2" value="MG"> MG<br>
+    </div>
+
+    <div class="q">
+        <p>3. Quelle est la voiture de Emna Fakhfekh ?</p>
+        <input type="radio" name="q3" value="Clio"> Clio<br>
+        <input type="radio" name="q3" value="KIA"> KIA<br>
+        <input type="radio" name="q3" value="Range-Rover"> Range Rover<br>
+    </div>
+
+    <div class="q">
+        <p>4. Quelle est la voiture de Youssef Chaabouni ?</p>
+        <input type="radio" name="q4" value="Golf"> Golf<br>
+        <input type="radio" name="q4" value="KIA"> KIA<br>
+        <input type="radio" name="q4" value="Seat"> Seat<br>
+    </div>
+
+    <div class="q">
+        <p>5. Quelle est la voiture de Mahmoud Tounsi ?</p>
+        <input type="radio" name="q5" value="Golf"> Golf<br>
+        <input type="radio" name="q5" value="Hyundai"> Hyundai<br>
+        <input type="radio" name="q5" value="Toyota"> Toyota<br>
+    </div>
+
+    <div class="q">
+        <p>6. Quelle est la voiture de Seif edine Mechichi ?</p>
+        <input type="radio" name="q6" value="BMW"> BMW<br>
+        <input type="radio" name="q6" value="Clio"> Clio<br>
+        <input type="radio" name="q6" value="KIA"> KIA<br>
+    </div>
+
+    <div class="q">
+        <p>7. Quelle est la voiture de Yosri Hadhri ?</p>
+        <input type="radio" name="q7" value="Clio"> Clio<br>
+        <input type="radio" name="q7" value="Hyundai"> Hyundai<br>
+        <input type="radio" name="q7" value="Mercedes"> Mercedes<br>
+    </div>
+
+    <div class="q">
+        <p>8. Quelle est la voiture de Habib Ayadi ?</p>
+        <input type="radio" name="q8" value="Ford"> Ford<br>
+        <input type="radio" name="q8" value="Range-Rover"> Range Rover<br>
+        <input type="radio" name="q8" value="Fiat"> Fiat<br>
+    </div>
+
+    <div class="q">
+        <p>9. Quelle est la voiture de Wassim Makni ?</p>
+        <input type="radio" name="q9" value="Seat"> Seat<br>
+        <input type="radio" name="q9" value="Clio"> Clio<br>
+        <input type="radio" name="q9" value="Chery"> Chery<br>
+    </div>
+
+    <div class="q">
+        <p>10. Quelle est la voiture de Emna Kchaou ?</p>
+        <input type="radio" name="q10" value="Polo"> Polo<br>
+        <input type="radio" name="q10" value="Passat"> Passat<br>
+        <input type="radio" name="q10" value="KIA"> KIA<br>
+    </div>
+
+    <button type="button" onclick="verifier()">Valider</button>
+</form>
+
+<p id="resultat" class="resultat"></p>
+
+    <script>
+        
+
+function verifier() {
+    const reponses = {
+        q1: "Peugeot",
+        q2: "KIA",
+        q3: "Clio",
+        q4: "KIA",
+        q5: "Toyota",
+        q6: "KIA",
+        q7: "Clio",
+        q8: "Ford",
+        q9: "Clio",
+        q10: "Passat"
+    };
+
+    let score = 0;
+    let resultat = "";
+
+    for (let q in reponses) {
+        let rd = document.getElementsByName(q);
+        let choixUtilisateur = "";
+
+        for (let i = 0; i < rd.length; i++) {
+            if (rd[i].checked) {
+                choixUtilisateur = rd[i].value;
+            }
+        }
+
+        if (choixUtilisateur === reponses[q]) {
+            score++;
+        }
+        resultat += "" +  reponses[q] + "<br>";
+
+    }
+
+    document.getElementById("resultat").innerHTML =
+        "<strong>Votre score : " + score + " / 10</strong><br><br>" + "les reponses correct sont : <br> <p>"+resultat +"</p>";
+}
+</script>
+
+
+
+   
+
+</section>
+
+
+    
+</main>
+
+
+
+<footer>
+    <p>
+        Youssef Chaabouni<br>
+        Tél : 55 83 05 03<br>
+        Email : chaabouni.youssef@yahoo.fr
+    </p>
+</footer>
+
+</body>
+</html>
+
